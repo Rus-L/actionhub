@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Easy Tasks",
+  "version": "1.0.0",
+  "description": "Сохраняет страницу или выделенный текст как задачу Action Hub",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Easy Tasks",
+    "default_icon": {
+      "192": "icon-192.png"
+    }
+  },
+  "icons": {
+    "192": "icon-192.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "easy-tasks@action-hub",
+      "strict_min_version": "128.0"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+---
+description: "FastAPI: структура, uv, Pydantic, DI, ошибки, конфигурация"
+globs: ["backend/**/*.py", "backend/**/*.pyi"]
+alwaysApply: false
+---
+
+# FastAPI — правила проекта
+
+## Структура
+backend/
+  app/
+    main.py               # создание app, lifespan (APScheduler start/stop)
+    config.py             # pydantic-settings, env
+    deps.py               # DI: db, current_user, session
+    api/v1/               # auth, objects, labels, projects, reminders, push, integrations, sync
+    domain/               # бизнес-логика, не зависит от FastAPI
+    models/               # SQLAlchemy
+    schemas/              # Pydantic
+    services/             # scheduler, push, imap, storage
+    core/                 # security, exceptions, logging
+  alembic/
+  tests/
+  pyproject.toml          # зависимости
+  uv.lock                 # замок uv, коммитится
+  .python-version         # 3.12+
+
+## uv
+- Пакеты и запуск бэкенда — только uv. pip и Poetry для этого проекта не используются.
+- Зависимости пишутся в `pyproject.toml`. Полный набор версий — в `uv.lock`.
+- Установка: `uv sync`. Приложение, миграции и тесты: `uv run`.
+- В образе Docker зависимости ставятся через `uv sync --frozen` из `uv.lock`, не через `pip install`.
+- Версия Python — 3.12 или новее, одна и та же в `.python-version` и в `pyproject.toml`.
+
+## Правила
+1. Pydantic v2 для всех схем входа/выхода. Модели SQLAlchemy наружу не отдаются.
+2. DI через Depends — БД, текущий пользователь, сервисы. Бизнес-логика в domain/ и services/.
+3. Обработка ошибок — единый exception_handler, доменные исключения → HTTP.
+4. Логирование — structlog / logging с JSON.
+5. Lifespan — старт/стоп APScheduler в main.py, graceful shutdown.
+6. Асинхронность — async def для I/O, CPU-bound в пул.
+7. HTTP-клиенты — единый httpx.AsyncClient через DI, таймауты обязательны.
+8. Конфиг — только через pydantic-settings, все пороги в config.py.
+
+## Запрещено
+- Роутеры с бизнес-логикой.
+- Синхронные вызовы БД в асинхронных роутерах.
+- Хардкод ключей и секретов.
+- Возврат SQLAlchemy-моделей напрямую.

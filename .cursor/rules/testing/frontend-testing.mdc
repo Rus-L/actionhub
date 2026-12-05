@@ -1,0 +1,26 @@
+---
+description: Jest + React Native Testing Library, моки API/Service Worker/push
+globs: ["frontend/**/*.test.ts", "frontend/**/*.test.tsx", "frontend/**/*.spec.ts", "frontend/**/*.spec.tsx"]
+alwaysApply: false
+---
+
+# Frontend Testing
+
+## Стек
+- Jest + React Native Testing Library (RNTL).
+- MSW (Mock Service Worker) для API-моков.
+- Моки Service Worker / push через jest.mock или MSW.
+
+## Обязательно покрывать
+- Формы создания/редактирования задач, событий, заметок.
+- Drag-and-drop тайм-блокинг (unit + integration).
+- Офлайн-очередь: online/offline, восстановление.
+- 401 → refresh → retry; refresh fail → logout.
+- Регистрация SW и подписка на push.
+- Все 5 видов календаря.
+- Ежедневный ритуал.
+
+## Правила
+- Каждый экран — тесты loading / error / empty / data.
+- Без snapshot в критических компонентах — явные assertions.
+- MSW — единый набор хэндлеров.

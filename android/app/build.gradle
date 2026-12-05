@@ -1,0 +1,47 @@
+plugins {
+    id "com.android.application"
+}
+
+def keystoreProperties = new Properties()
+keystoreProperties.load(new FileInputStream(rootProject.file("keystore.properties")))
+
+android {
+    namespace "pro.itprojects.actionhub"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "pro.itprojects.actionhub"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        actionhub {
+            storeFile rootProject.file(keystoreProperties["storeFile"])
+            storeType keystoreProperties["storeType"]
+            storePassword keystoreProperties["storePassword"]
+            keyAlias keystoreProperties["keyAlias"]
+            keyPassword keystoreProperties["keyPassword"]
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.actionhub
+        }
+        release {
+            signingConfig signingConfigs.actionhub
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}

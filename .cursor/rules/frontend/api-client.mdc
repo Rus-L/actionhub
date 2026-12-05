@@ -1,0 +1,35 @@
+---
+description: Типизированный клиент API, session_id в httpOnly-cookie, retry, offline-очередь, sync
+globs: ["frontend/src/api/**/*.ts", "frontend/src/services/**/*.ts"]
+alwaysApply: false
+---
+
+# API Client
+
+## Аутентификация
+- session_id приходит в httpOnly-cookie. Код клиента её не хранит и не подставляет в заголовок. Запросы к API идут с cookie.
+- Access/refresh — на бэке, клиент не видит.
+- При 401 — POST /auth/refresh; при неудаче — редирект на логин. Logout очищает cookie.
+
+## Клиент
+- Единый типизированный клиент (TypeScript + типы из OpenAPI FastAPI).
+- Таймауты на все запросы.
+- Retry: только идемпотентные GET; для POST — только при явной идемпотентности.
+- Ошибки — нормализованная структура { code, message, details }.
+
+## Синхронизация
+- GET /sync/changes?since=<server_ts> — при активном приложении + при online.
+- POST /sync/push — очередь офлайн-изменений.
+- Порядок: сначала push, потом pull.
+
+## Offline-очередь (OFF-01)
+- Хранение — IndexedDB (web) / AsyncStorage (native).
+- Каждое изменение: { type, payload, local_ts }.
+- При online — отправка батчем, при успехе — очистка.
+
+## Acceptance Criteria
+- [ ] Клиент не хранит access/refresh и не читает session_id: она только в httpOnly-cookie.
+- [ ] 401 → refresh → повтор; при неудаче — logout.
+- [ ] Офлайн-изменения отправляются при восстановлении связи.
+- [ ] Retry только для GET/идемпотентных.
+- [ ] Типы сгенерированы из OpenAPI.

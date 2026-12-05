@@ -1,0 +1,11 @@
+backend/.venv
+/.env
+backend/.env
+backend/.pytest_cache
+**/__pycache__
+frontend/node_modules
+frontend/dist
+build/
+*.pyc
+android/keystore.properties
+android/*.keystore

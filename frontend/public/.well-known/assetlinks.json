@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pro.itprojects.actionhub",
+      "sha256_cert_fingerprints": [
+        "75:E4:80:88:90:83:D9:3F:E4:85:8A:92:76:B0:6E:50:E4:A7:38:65:42:8B:D2:28:7E:F6:2B:9C:C6:9D:59:D8"
+      ]
+    }
+  }
+]
